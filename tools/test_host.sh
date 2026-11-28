@@ -21,6 +21,10 @@ cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
   "$root/gateway/main/voice/voice_session.c" -o "$build/voice_session_test"
 "$build/voice_session_test"
 cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
+  -I"$root/gateway/main" "$root/gateway/tests/barge_handoff_test.c" \
+  "$root/gateway/main/voice/barge_handoff.c" -o "$build/barge_handoff_test"
+"$build/barge_handoff_test"
+cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
   -I"$root/gateway/main" "$root/gateway/tests/gw_set_policy_test.c" \
   "$root/gateway/main/services/gw_set_policy.c" -o "$build/gw_set_policy_test"
 "$build/gw_set_policy_test"

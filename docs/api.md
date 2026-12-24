@@ -85,6 +85,25 @@ TXT `mac`=STA MAC、`version`=固件版本）。App 用 TXT 里的 MAC 识别同
 | 404 | `no_such_node` |
 | 409 | `offline` |
 
+### `POST /api/nodes/schedules`
+
+整体替换指定节点的定时/循环规则（每节点最多 8 条，网关 NVS 持久化，无需改动节点固件）。
+节点有规则时，`GET /api/nodes` 对应节点会附加 `"schedules": [...]`。
+
+```json
+{"mac": "aa:bb:cc:dd:ee:ff",
+ "schedules": [
+   {"id": 1, "ch": 0, "enabled": true, "type": "daily", "days": 127, "start_min": 1320, "end_min": 420, "action": 1},
+   {"id": 2, "ch": 0, "enabled": true, "type": "cycle", "on_s": 10800, "off_s": 10800, "start_on": true},
+   {"id": 3, "ch": 0, "enabled": true, "type": "once", "delay_s": 3600, "action": 0}
+ ]}
+```
+
+- `daily`：依赖网关 SNTP 对时，`days` 为 bit0=周日..bit6=周六（127=每天）；`start_min > end_min` 支持跨零点，`start_min == end_min` 为单点触发。
+- `cycle`：使用网关单调时钟（断网可运行），`on_s` / `off_s` 均需 >= 60 秒。
+- `once`：一次性倒计时，执行后自动禁用；上报时附带 `remain_s`。
+- 错误码：`bad_mac` / `no_such_node` / `bad_body` / `bad_schedule` / `too_many_schedules` / `save_failed`。
+
 ### `POST /api/nodes/unpair`
 
 `{"mac": "..."}` → `{"ok": true}`；错误同上。

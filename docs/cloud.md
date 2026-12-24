@@ -64,6 +64,7 @@ App 在任何网络下都能控制网关，不需要端口映射或 VPN。
 | op | 参数 | 同 HTTP |
 |---|---|---|
 | `set` | `mac`、`ch`、`value` | `POST /api/nodes/set` |
+| `set_schedules` | `mac`、`schedules` | `POST /api/nodes/schedules` |
 | `unpair` | `mac` | `POST /api/nodes/unpair` |
 | `rename` | `mac`, `name` | `POST /api/nodes/rename` |
 | `pair` | `seconds`（0~300） | `POST /api/pair` |

@@ -29,6 +29,10 @@ cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
   "$root/gateway/main/services/gw_set_policy.c" -o "$build/gw_set_policy_test"
 "$build/gw_set_policy_test"
 cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
+  -I"$root/gateway/main" "$root/gateway/tests/gw_wol_packet_test.c" \
+  "$root/gateway/main/services/gw_wol_packet.c" -o "$build/gw_wol_packet_test"
+"$build/gw_wol_packet_test"
+cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined \
   -I"$root/node/main" "$root/node/tests/node_ota_policy_test.c" \
   "$root/node/main/ota/node_ota_policy.c" -o "$build/node_ota_policy_test"
 "$build/node_ota_policy_test"
